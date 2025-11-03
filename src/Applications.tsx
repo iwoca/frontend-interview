@@ -1,14 +1,25 @@
-import React from "react";
+import React, { useMemo } from "react";
 import SingleApplication from "./SingleApplication";
-import { getSingleApplicationFixture } from "./__fixtures__/applications.fixture";
 import styles from "./Applications.module.css";
+import { Loading } from "./components/Loading/Loading";
+import { ApplicationDTO } from "./model/Applications";
 
-const Applications = () => {
-  const applications = getSingleApplicationFixture;
-
+const Applications = ({
+  data,
+  isLoading,
+}: {
+  data: ApplicationDTO[];
+  isLoading: boolean;
+}) => {
   return (
     <div className={styles.Applications}>
-      <SingleApplication application={applications[0]} />
+      {isLoading ? (
+        <Loading />
+      ) : (
+        data?.map((application) => (
+          <SingleApplication key={application.guid} application={application} />
+        ))
+      )}
     </div>
   );
 };
