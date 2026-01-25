@@ -12,3 +12,19 @@
 .logo path {
   fill: #fb534a;
 }
+
+/* Mobile view */
+@media (max-width: 768px) {
+  .Header {
+    padding: 16px 12px;
+  }
+  
+  .Header h1 {
+    font-size: 1.5rem;
+  }
+  
+  .logo {
+    width: 60px;
+    height: auto;
+  }
+}

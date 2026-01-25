@@ -1,7 +1,7 @@
 .SingleApplication {
   display: grid;
   grid-template-columns: 15% 15% auto 15% 15% 15%;
-  padding: 20px;
+  padding: 12px 16px;
 
   background-color: white;
   box-shadow: 0px 5px 16px 0px rgba(173, 200, 215, 0.25);
@@ -11,13 +11,70 @@
 
 .cell {
   text-align: left;
-  border-right: 1px solid #eee;
-  padding: 0 15px;
+  padding: 0 10px;
+  font-weight: bold;
 }
 
 .cell sub {
   display: block;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   color: #999;
-  margin-bottom: 5px;
+  margin-bottom: 3px;
+  font-weight: bold;
+}
+
+.email {
+  color: #2563eb;
+}
+
+.shimmer {
+  height: 20px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 4px;
+  margin-top: 4px;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Tablet view */
+@media (max-width: 1024px) {
+  .SingleApplication {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  
+  .cell {
+    padding: 8px;
+  }
+}
+
+/* Mobile view */
+@media (max-width: 768px) {
+  .SingleApplication {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 16px;
+  }
+  
+  .cell {
+    padding: 6px 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  
+  .cell:last-child {
+    border-bottom: none;
+  }
+  
+  .email {
+    word-break: break-all;
+  }
 }
