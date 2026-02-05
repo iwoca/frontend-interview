@@ -1,4 +1,3 @@
-import "./App.css";
 import Applications from "./Applications";
 import Header from "./Header";
 
