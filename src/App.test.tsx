@@ -1,8 +1,15 @@
-import { render, screen } from '@testing-library/react';
-import App from './App';
+import { render, screen } from "@testing-library/react";
+import { vi } from "vitest";
+import App from "./App";
+
+vi.mock("./api/applications", () => ({
+  fetchApplications: vi.fn().mockResolvedValue({
+    data: [],
+    hasNext: false,
+  }),
+}));
 
 test('renders "Application Portal" title', () => {
   render(<App />);
-  const linkElement = screen.getByText(/Application portal/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(screen.getByText(/application portal/i)).toBeInTheDocument();
 });
