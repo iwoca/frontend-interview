@@ -6,7 +6,9 @@ function App() {
   return (
     <div className="App">
       <Header />
-      <Applications />
+      <main>
+        <Applications />
+      </main>
     </div>
   );
 }
