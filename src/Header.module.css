@@ -1,14 +1,45 @@
 .Header {
-  padding: 20px 0;
-  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding-top: 48px;  
   text-align: center;
 }
 
+.logo {
+  width: 198px;  
+  height: 64px;
+}
+
+
 .Header h1 {
-  color: #143b6b;
-  font-weight: 800;
+  margin-top: 24px;     
+  font-size: 32px;
+  line-height: 120%;
+  font-weight: 700;     
+  color: var(--color-denim-15);
 }
 
 .logo path {
-  fill: #fb534a;
+  fill: var(--color-coral-65);
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 768px) {
+  .Header {
+    padding-top: 32px;
+    padding-bottom: 24px;
+  }
+
+  .logo {
+    width: 150px;
+    height: auto;
+  }
+
+  .Header h1 {
+    font-size: 26px;
+    margin-top: 16px;
+  }
 }
